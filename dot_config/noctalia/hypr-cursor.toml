@@ -1,0 +1,25 @@
+# Custom template: pick nearest catppuccin-mocha cursor theme by primary color.
+# Auto-loaded by Noctalia (all *.toml in ~/.config/noctalia/ are merged).
+
+[theme.templates.user.hypr_cursor]
+input_path = "~/.config/noctalia/templates/hypr-cursor.tmpl"
+output_path = "~/.config/hypr/.cursor-theme"
+compare_to = "{{ colors.primary.default.hex }}"
+colors_to_compare = [
+    { name = "rosewater", color = "#f5e0dc" },
+    { name = "flamingo", color = "#f2cdcd" },
+    { name = "pink",     color = "#f5c2e7" },
+    { name = "mauve",    color = "#cba6f7" },
+    { name = "red",      color = "#f38ba8" },
+    { name = "maroon",   color = "#eba0ac" },
+    { name = "peach",    color = "#fab387" },
+    { name = "yellow",   color = "#f9e2af" },
+    { name = "green",    color = "#a6e3a1" },
+    { name = "teal",     color = "#94e2d5" },
+    { name = "sky",      color = "#89dceb" },
+    { name = "sapphire", color = "#74c7ec" },
+    { name = "blue",     color = "#89b4fa" },
+    { name = "lavender", color = "#b4befe" },
+]
+post_hook = "~/.config/hypr/scripts/cursor-set.sh catppuccin-mocha-{{ closest_color }}-cursors 24"
+hook_async = false

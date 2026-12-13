@@ -1,0 +1,12 @@
+# Noctalia user templates — kept out of settings.toml so the GUI can rewrite
+# that file freely. See https://docs.noctalia.dev/v5/theming/app-theming
+#
+# Renders the Telegram Desktop palette, then packs it into a real theme ZIP
+# (colors.tdesktop-theme + background.png) so the chat background follows the
+# theme. The community "telegram" template is disabled in settings.toml to
+# avoid two writers on the same output path.
+
+[theme.templates.user.telegram]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/telegram.tdesktop-theme.tmpl"
+output_path = "$XDG_CONFIG_HOME/noctalia/templates/.telegram-colors.staging"
+post_hook = "python3 '{{ config_dir }}/templates/build-telegram-theme.py' {{ mode }}"

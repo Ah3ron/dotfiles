@@ -1,0 +1,508 @@
+[audio]
+enable_overdrive = true
+enable_sounds = true
+sound_volume = 0.29999999329447746
+
+[bar.default]
+background_opacity = 0.4999999888241291
+capsule = true
+capsule_padding = 5.0
+capsule_radius = 6
+center = [ "audio_visualizer", "clock", "weather" ]
+end = [ "tray", "keyboard_layout", "notifications", "group:g3", "session" ]
+margin_ends = 9
+padding = 8
+position = "left"
+radius_bottom_left = 0
+radius_top_left = 0
+start = [ "launcher", "workspaces", "group:g4", "widget" ]
+thickness = 32
+widget_spacing = 4
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    enabled = true
+    fill = "surface_container"
+    id = "g1"
+    members = [ "network", "volume", "battery" ]
+    opacity = 1.0
+    padding = 5.0
+    radius = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    enabled = true
+    fill = "surface_container"
+    id = "g2"
+    members = [ "cpu", "ram" ]
+    opacity = 1.0
+    padding = 5.0
+    radius = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    enabled = true
+    fill = "surface_container"
+    id = "g3"
+    members = [ "network", "volume", "battery" ]
+    opacity = 1.0
+    padding = 5.0
+    radius = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    enabled = true
+    fill = "surface_container"
+    id = "g4"
+    members = [ "cpu", "ram" ]
+    opacity = 1.0
+    padding = 5.0
+    radius = 6.0
+
+[brightness]
+minimum_brightness = 0.009999999776482582
+
+[calendar]
+
+[control_center]
+sidebar_section = "none"
+
+    [control_center.calendar]
+    show_events_card = false
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-0000000000000003", "desktop-widget-0000000000000004" ]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 560.0
+    box_width = 1568.0
+    cx = 816.0
+    cy = 1000.0
+    output = "eDP-1"
+    placement_height = 1000.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = false
+        bands = 64
+        mirrored = true
+        reversed = false
+        show_when_idle = false
+
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 96.0
+    box_width = 208.0
+    cx = 1480.0
+    cy = 63.5
+    output = "eDP-1"
+    placement_height = 1000.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+        clock_style = "digital"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000004]
+    box_height = 128.0
+    box_width = 224.0
+    cx = 160.0
+    cy = 79.5
+    output = "eDP-1"
+    placement_height = 1000.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
+        background = true
+        network_speed_compact = true
+        network_speed_unit = "auto"
+        shadow = true
+        show_label = true
+        stat = "net_rx"
+        stat2 = "net_tx"
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 660.0
+
+[location]
+address = "Valozhyn, Belarus"
+
+[lockscreen]
+blur_intensity = 0.7499999832361937
+blurred_desktop = true
+tint_intensity = 0.4999999888241291
+transition = [ "crt" ]
+transition_duration = 1000
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-widget-0000000000000001" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = false
+
+    [lockscreen_widgets.widget."lockscreen-login-box@FALLBACK"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "FALLBACK"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@FALLBACK".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1"]
+    box_height = 196.0
+    box_width = 720.0
+    cx = 184.0
+    cy = 114.0
+    output = "WAYLAND-1"
+    placement_height = 242.0
+    placement_width = 368.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 800.0
+    cy = 818.0
+    output = "eDP-1"
+    placement_height = 1000.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 49.4765510559082
+    box_width = 808.59375
+    cx = 799.67578125
+    cy = 646.88671875
+    flip_y = true
+    output = "eDP-1"
+    placement_height = 1000.0
+    placement_width = 1600.0
+    rotation = 3.1415927410125732
+    type = "audio_visualizer"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = false
+        bands = 64
+        centered = false
+        mirrored = true
+        reversed = false
+        show_when_idle = true
+
+[nightlight]
+enabled = true
+force = true
+
+[notification]
+background_opacity = 0.4999999888241291
+history_retention_hours = 24
+offset_x = 8
+offset_y = 8
+scale = 0.9000000059604645
+show_actions = false
+width = 330
+
+[osd]
+background_opacity = 0.4999999888241291
+
+    [osd.kinds]
+    media = false
+
+[plugin_settings."Ah3ron/teyvatme"]
+panel_placement = "attached"
+poll_live_seconds = 56
+token = {{ .teyvatmeToken | quote }}
+
+[plugin_settings."ashur-d/wallpaper-widget"]
+close_on_apply = true
+hub_layer = "overlay"
+
+[plugin_settings."ishan0121/wallpaper-deck"]
+wallhaven_api_key = {{ .wallhavenKey | quote }}
+wallhaven_categories = "010"
+wallhaven_purity = "110"
+
+[plugin_settings."kenn/keybind-cheatsheet"]
+cheatsheet_placement = "attached"
+compositor = "hyprland"
+hyprland_config = "/home/ah3ron/.config/hypr/hyprland.lua"
+hyprland_parser = "lua"
+
+[plugins]
+enabled = [
+    "noctalia/kaomoji",
+    "noctalia/translator",
+    "oldirtty/color_picker",
+    "kenn/keybind-cheatsheet",
+    "ishan0121/wallpaper-deck",
+    "Ah3ron/teyvatme"
+]
+
+[shell]
+avatar_path = "/home/ah3ron/friday.png"
+font_family = "Departure Mono"
+password_style = "random"
+polkit_agent = true
+settings_show_advanced = false
+settings_window_translucent = true
+
+    [shell.animation]
+    speed = 4.0
+
+    [shell.launcher]
+    categories = false
+    category_icons_only = true
+    layout = "simple"
+    width = 700
+
+    [shell.panel]
+    open_near_click_control_center = true
+    open_near_click_wallpaper = true
+    session_placement = "floating"
+    session_position = "center"
+
+    [shell.screen_corners]
+    enabled = true
+    size = 16
+
+    [shell.screenshot]
+    directory = "/home/ah3ron/Pictures/Screenshots"
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "command"
+    command = "killall noctalia; sleep 2; noctalia -d"
+    countdown_seconds = 0.0
+    enabled = true
+    glyph = "noctalia"
+    label = "Restart noctalia"
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "5"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "6"
+    variant = "destructive"
+
+    [shell.window_switcher]
+    current_workspace_only = true
+    mru = true
+
+[theme]
+builtin = "Tokyo-Night"
+community_palette = "Gruvbox Material"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-rainbow"
+
+    [theme.templates]
+    builtin_ids = [ "alacritty", "btop", "cava", "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "luciole", "qt" ]
+    community_ids = [
+        "spotifast",
+        "discord",
+        "obsidian",
+        "steam",
+        "fastfetch",
+        "obs",
+        "sioyek",
+        "zathura",
+        "hyprtoolkit",
+        "bat",
+        "fzf",
+        "glow"
+    ]
+
+        [theme.templates.user.hypr_cursor]
+        colors_to_compare = [
+            { color = "#f5e0dc", name = "rosewater" },
+            { color = "#f2cdcd", name = "flamingo" },
+            { color = "#f5c2e7", name = "pink" },
+            { color = "#cba6f7", name = "mauve" },
+            { color = "#f38ba8", name = "red" },
+            { color = "#eba0ac", name = "maroon" },
+            { color = "#fab387", name = "peach" },
+            { color = "#f9e2af", name = "yellow" },
+            { color = "#a6e3a1", name = "green" },
+            { color = "#94e2d5", name = "teal" },
+            { color = "#89dceb", name = "sky" },
+            { color = "#74c7ec", name = "sapphire" },
+            { color = "#89b4fa", name = "blue" },
+            { color = "#b4befe", name = "lavender" }
+        ]
+        compare_to = "{{ "{{" }} colors.primary.default.hex {{ "}}" }}"
+        hook_async = false
+        input_path = "~/.config/noctalia/templates/hypr-cursor.tmpl"
+        output_path = "~/.config/hypr/.cursor-theme"
+        post_hook = "~/.config/hypr/scripts/cursor-set.sh catppuccin-mocha-{{ "{{" }} closest_color {{ "}}" }}-cursors 24"
+
+        [theme.templates.user.nvim_base16]
+        input_path = "~/.config/nvim/lua/matugen-template.lua"
+        output_path = "~/.config/nvim/lua/matugen.lua"
+        post_hook = "pkill -SIGUSR1 nvim"
+
+        [theme.templates.user.telegram]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/telegram.tdesktop-theme.tmpl"
+        output_path = "$XDG_CONFIG_HOME/noctalia/templates/.telegram-colors.staging"
+        post_hook = "python3 '{{ "{{" }} config_dir {{ "}}" }}/templates/build-telegram-theme.py' {{ "{{" }} mode {{ "}}" }}"
+
+[wallpaper]
+directory = "/home/ah3ron/Pictures/Wallpapers"
+
+    [wallpaper.default]
+    path = "/home/ah3ron/Pictures/Wallpapers/Jan_Matejko_-_Stańczyk_-_Google_Art_Project.jpg"
+
+    [wallpaper.last]
+    path = "/home/ah3ron/Pictures/Wallpapers/Jan_Matejko_-_Stańczyk_-_Google_Art_Project.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/ah3ron/Pictures/Wallpapers/Jan_Matejko_-_Stańczyk_-_Google_Art_Project.jpg"
+
+[widget.audio_visualizer]
+bands = 4
+width = 38
+
+[widget.battery]
+show_label = false
+
+[widget.bluetooth]
+enabled = false
+
+[widget.cpu]
+show_value = false
+
+[widget.keyboard_layout]
+show_glyph = false
+
+[widget.network]
+show_label = false
+
+[widget.ram]
+show_value = false
+
+[widget.tray]
+drawer = true
+drawer_columns = 1
+
+[widget.volume]
+show_label = false
+
+[widget.weather]
+scale = 0.85
+
+[widget.widget]
+type = "Ah3ron/teyvatme:widget"
