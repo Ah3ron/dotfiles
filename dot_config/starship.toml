@@ -1,116 +1,49 @@
 palette = "noctalia"
-# Don't print a new line at the start of the prompt
+# Starship prompt — Pure preset, single-line with info on the right
+format = "$character"
+right_format = "$directory$git_branch$git_status$git_state$cmd_duration"
+
 add_newline = false
-# Pipes ╰─ ╭─
-# Powerline symbols                                     
-# Wedges 🭧🭒 🭣🭧🭓
-# Random noise 🬖🬥🬔🬗
-# Cool stuff 󰜥   
-
-# format = """
-# $cmd_duration$username$hostname $directory $git_branch
-# $character
-# """
-format = """
-$cmd_duration $directory $git_branch
-$character"""
-
-# Replace the "❯" symbol in the prompt with "➜"
-[character]                            # The name of the module we are configuring is "character"
-success_symbol = "[   ](bold fg:blue)"
-error_symbol = "[   ](bold fg:red)"
-
-# Disable the package module, hiding it from the prompt completely
-[package]
-disabled = true
-
-[git_branch]
-style = "bg: cyan"
-symbol = "󰘬"
-truncation_length = 12
-truncation_symbol = ""
-format = "[](bold fg:cyan)[$symbol $branch(:$remote_branch)](fg:black bg:cyan)[ ](bold fg:cyan)"
-
-[git_commit]
-commit_hash_length = 4
-tag_symbol = " "
-
-[git_state]
-format = '[\($state( $progress_current of $progress_total)\)]($style) '
-cherry_pick = "[🍒 PICKING](bold red)"
-
-[git_status]
-conflicted = " 🏳 "
-ahead = " 🏎💨 "
-behind = " 😰 "
-diverged = " 😵 "
-untracked = " 🤷 ‍"
-stashed = " 📦 "
-modified = " 📝 "
-staged = '[++\($count\)](green)'
-renamed = " ✍️ "
-deleted = " 🗑 "
-
-[hostname]
-ssh_only = false
-format =  "[•$hostname](bg:cyan bold fg:black)[](bold fg:cyan)"
-trim_at = ".companyname.com"
-disabled = false
 
 [line_break]
-disabled = false
-
-[memory_usage]
 disabled = true
-threshold = -1
-symbol = " "
-style = "bold dimmed green"
 
-[time]
-disabled = true
-format = '🕙[\[ $time \]]($style) '
-time_format = "%T"
-
-[username]
-style_user = "bold bg:cyan fg:black"
-style_root = "red bold"
-format = "[](bold fg:cyan)[$user]($style)"
-disabled = false
-show_always = true
+[character]
+success_symbol = "[](magenta)"
+error_symbol = "[](red)"
+vicmd_symbol = "[❮](green)"
 
 [directory]
-home_symbol = "  "
-read_only = "  "
-style = "bg:green fg:black"
-truncation_length = 6
-truncation_symbol = " ••/"
-format = '[](bold fg:green)[󰉋 $path]($style)[](bold fg:green)'
+style = "blue"
+truncation_symbol = "…/"
+truncation_length = 8
+format = "[$path]($style) "
 
+[git_branch]
+format = "[$branch]($style) "
+style = "bright-black"
 
-[directory.substitutions]
-"Desktop" = "  "
-"Documents" = "  "
-"Downloads" = "  "
-"Music" = " 󰎈 "
-"Pictures" = "  "
-"Videos" = "  "
-"GitHub" = " 󰊤 "
+[git_status]
+format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](218) ($ahead_behind$stashed)]($style) "
+style = "cyan"
+conflicted = "​"
+untracked = "​"
+modified = "​"
+staged = "​"
+renamed = "​"
+deleted = "​"
+stashed = "​"
+
+[git_state]
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+style = "bright-black"
 
 [cmd_duration]
 min_time = 100
 show_milliseconds = true
-format = '[](bold fg:yellow)[󰪢 $duration](bold bg:yellow fg:black)[](bold fg:yellow)'
-
-[python]
-format = '[](bold fg:green)[${symbol}${pyenv_prefix}(${version})(\($virtualenv\))]($style)[](bold fg:green)'
-symbol = '󰌠 '
-style = 'bg:green fg:black'
-
-[conda]
-format = '[](bold fg:green)[$symbol$environment]($style)[](bold fg:green)'
-symbol = '🅰 '
-style = 'bg:green fg:black'
-ignore_base = false
+format = "[$duration]($style) "
+style = "yellow"
+disabled = false
 
 # >>> NOCTALIA STARSHIP PALETTE >>>
 # Noctalia Starship Palette
@@ -118,40 +51,40 @@ ignore_base = false
 
 [palettes.noctalia]
 # Standard colors
-blue      = "#f1b1f3"
+blue      = "#a5ccde"
 red       = "#ffb4ab"
-green     = "#a9c7ff"
-yellow    = "#b9c7e4"
-cyan      = "#b9c7e4"
-magenta   = "#a9c7ff"
-white     = "#e2e2e8"
-black     = "#434750"
+green     = "#6ddbab"
+yellow    = "#b4ccbd"
+cyan      = "#b4ccbd"
+magenta   = "#6ddbab"
+white     = "#e2e2e2"
+black     = "#474747"
 
 # Extended palette (Catppuccin-compatible names)
-rosewater = "#b9c7e4"
+rosewater = "#b4ccbd"
 flamingo  = "#ffb4ab"
-pink      = "#a9c7ff"
-mauve     = "#a9c7ff"
+pink      = "#6ddbab"
+mauve     = "#6ddbab"
 maroon    = "#ffb4ab"
-peach     = "#b9c7e4"
-teal      = "#b9c7e4"
-sky       = "#b9c7e4"
-sapphire  = "#f1b1f3"
-lavender  = "#a9c7ff"
+peach     = "#b4ccbd"
+teal      = "#b4ccbd"
+sky       = "#b4ccbd"
+sapphire  = "#a5ccde"
+lavender  = "#6ddbab"
 
 # Text shades
-text      = "#e2e2e8"
-subtext1  = "#e2e2e8"
-subtext0  = "#8d919b"
+text      = "#e2e2e2"
+subtext1  = "#e2e2e2"
+subtext0  = "#919191"
 
 # Surface shades
-overlay2  = "#8d919b"
-overlay1  = "#8d919b"
-overlay0  = "#434750"
-surface2  = "#434750"
-surface1  = "#434750"
-surface0  = "#121317"
-base      = "#121317"
-mantle    = "#121317"
-crust     = "#121317"
+overlay2  = "#919191"
+overlay1  = "#919191"
+overlay0  = "#474747"
+surface2  = "#474747"
+surface1  = "#474747"
+surface0  = "#131313"
+base      = "#131313"
+mantle    = "#131313"
+crust     = "#131313"
 # <<< NOCTALIA STARSHIP PALETTE <<<
