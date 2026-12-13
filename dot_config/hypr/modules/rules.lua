@@ -33,7 +33,9 @@ rule({
 	keep_aspect_ratio = true,
 	move = "(monitor_w*0.73) (monitor_h*0.72)",
 	pin = true,
-	opacity = 1,
+	no_dim = true,
+	no_blur = true,
+	opacity = "1.0 override",
 })
 
 rule({
@@ -105,3 +107,23 @@ for _, w in ipairs({
 		workspace = w.workspace,
 	})
 end
+
+rule({
+	match = { title = "MaskWindow" },
+	no_dim = true,
+	no_blur = true,
+	opacity = "1.0 override",
+	float = true,
+	-- pin = true,
+	no_focus = true,
+	allows_input = false,
+	focus_on_activate = false,
+})
+
+rule({
+	match = { title = "Genshin Impact" },
+	-- 	keep_aspect_ratio = true,
+	-- 	size = "1920 1080",
+	-- 	border_color = "rgb(FF0000)",
+	no_dim = true,
+})

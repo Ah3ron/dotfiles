@@ -1,21 +1,24 @@
--- Cursor theme derived from matugen primary color.
--- At config load: read .matugen-primary and set env vars so freshly spawned
--- apps inherit the correct cursor theme. Live updates are applied by the
--- matugen post_hook (scripts/cursor-accent.lua -> hyprctl setcursor).
+-- Cursor theme derived from Noctalia theme (written to .cursor-theme by
+-- user-templates.toml hypr_cursor template). At config load: read the file and
+-- set env vars so freshly spawned apps inherit the correct cursor theme.
+-- Live updates are applied by the template post_hook (scripts/cursor-set.sh).
 
 local vars = require("modules/vars")
-local accent = dofile(vars.config_dir .. "/scripts/cursor-accent.lua")
 
-local theme = accent.default
-local hex = accent.read_primary()
-if hex then
-	local ok, t = pcall(accent.theme_for_hex, hex)
-	if ok and t then
-		theme = t
+local theme_file = vars.config_dir .. "/.cursor-theme"
+local default_theme = "catppuccin-mocha-yellow-cursors"
+local size = "24"
+
+local theme = default_theme
+local f = io.open(theme_file, "r")
+if f then
+	local t = f:read("*l")
+	f:close()
+	if t and t:match("%S") then
+		theme = t:gsub("%s+$", "")
 	end
 end
 
-local size = accent.size
 local env = hl.env
 
 env("HYPRCURSOR_THEME", theme)
